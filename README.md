@@ -4,7 +4,7 @@ Lista de tareas **100 % serverless**: no hay ningún servidor que mantener. El b
 
 | | URL |
 |---|---|
-| **Frontend (Vercel)** | *se completa al desplegar* |
+| **Frontend (Vercel)** | https://tinta-tareas.vercel.app |
 | **API (API Gateway)** | https://twx1mye16b.execute-api.us-east-2.amazonaws.com |
 
 El enunciado original está en [README-enunciado.md](README-enunciado.md).
