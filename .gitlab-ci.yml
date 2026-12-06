@@ -32,7 +32,7 @@ frontend:
 terraform:
   stage: test
   image:
-    name: hashicorp/terraform:1.13
+    name: hashicorp/terraform:1.17
     entrypoint: [""]
   script:
     - cd terraform

@@ -5,7 +5,7 @@ Lista de tareas **100 % serverless**: no hay ningún servidor que mantener. El b
 | | URL |
 |---|---|
 | **Frontend (Vercel)** | *se completa al desplegar* |
-| **API (API Gateway)** | *se completa al desplegar* |
+| **API (API Gateway)** | https://twx1mye16b.execute-api.us-east-2.amazonaws.com |
 
 El enunciado original está en [README-enunciado.md](README-enunciado.md).
 
@@ -68,6 +68,7 @@ curl -s -X POST $API/tasks -H 'content-type: application/json' -d '{"title":""}'
 | Hosting del frontend | Vercel |
 | Tests | pytest + moto (backend), Vitest + Testing Library (frontend), Playwright (de punta a punta) |
 | Calidad | ruff (Python), oxlint (TypeScript), `terraform fmt` + `validate`, pipeline de GitLab CI |
+| Versiones fijas | `requirements-dev.txt` (Python, `==`), `frontend/package-lock.json`, `terraform/.terraform.lock.hcl` (proveedores, se genera con `terraform init` y se versiona) |
 
 ## Estructura
 
