@@ -18,6 +18,10 @@ El enunciado original está en [README-enunciado.md](README-enunciado.md).
 
 ## Arquitectura
 
+![Arquitectura: el navegador descarga la app de Vercel y llama a API Gateway, que invoca la Lambda; la Lambda usa DynamoDB con un rol IAM de permisos mínimos y escribe logs en CloudWatch](docs/arquitectura.png)
+
+El mismo esquema en texto:
+
 ```
 ┌──────────────────┐   HTTPS / JSON    ┌──────────────────┐        ┌────────────────────┐
 │  Vite + React    │ ────────────────► │  API Gateway v2  │ ─────► │  Lambda            │
@@ -251,6 +255,7 @@ Este proyecto se desarrolló con la ayuda de **Claude** (Anthropic).
   - **El editor no tomaba el foco.** Al hacer doble clic aparecía el campo de edición, pero había que volver a hacer clic para escribir: el código llamaba a `select()` sin `focus()`. Lo detectó un test de Vitest y se corrigió.
   - **El linter marcó una carga con `setState` dentro de un efecto** (`react/set-state-in-effect`), que provoca renders de más. La carga inicial se reescribió para actualizar el estado solo cuando responde la API, y además descarta la respuesta si el componente ya no está.
   - **Una prueba de Playwright esperaba "Quedan 1 de 2."**, pero la app escribe "Queda 1 de 2.". El texto correcto era el de la app; se corrigió la prueba.
+  - **Los tests fallaban en la máquina del autor después de `aws login`.** Al cargar la sesión real quedaba la variable `AWS_CREDENTIAL_EXPIRATION` con una fecha vencida, y boto3 rechazaba hasta las credenciales falsas de los tests (`Credentials were refreshed, but the refreshed credentials are still expired`). En el entorno de desarrollo no aparecía porque no había sesión. Ahora los tests y la API local borran las variables de una sesión real e ignoran `~/.aws`: no dependen de la máquina en la que corren.
   - El primer intento de Playwright falló porque la versión de la librería no coincidía con el navegador instalado. Se fijó la versión.
 - **Límites**: en el entorno donde se desarrolló no había acceso al registro de Terraform, así que `terraform validate` no se pudo correr ahí. Los archivos se revisaron, se comprobó que son HCL válido con un parser, y la validación real se hace en el pipeline de CI y antes de desplegar.
 - **Responsabilidad**: las credenciales de AWS y de Vercel nunca se compartieron con la IA; se manejan solo en la máquina del autor.

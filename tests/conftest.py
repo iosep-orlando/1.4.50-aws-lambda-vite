@@ -15,8 +15,26 @@ import handler  # noqa: E402
 TABLE = "todo-tasks-test"
 
 
+# Variables de una sesión real de AWS (por ejemplo, de `aws login`) que no
+# deben influir en los tests: una AWS_CREDENTIAL_EXPIRATION vencida hace que
+# boto3 rechace hasta las credenciales falsas.
+REAL_SESSION_VARS = [
+    "AWS_PROFILE",
+    "AWS_REGION",
+    "AWS_ACCOUNT_ID",
+    "AWS_CREDENTIAL_EXPIRATION",
+    "AWS_ENDPOINT_URL",
+    "AWS_ENDPOINT_URL_DYNAMODB",
+]
+
+
 @pytest.fixture(autouse=True)
-def aws_env(monkeypatch):
+def aws_env(monkeypatch, tmp_path):
+    for key in REAL_SESSION_VARS:
+        monkeypatch.delenv(key, raising=False)
+    # Ni ~/.aws/config ni ~/.aws/credentials: los tests no dependen de la máquina.
+    monkeypatch.setenv("AWS_CONFIG_FILE", str(tmp_path / "config"))
+    monkeypatch.setenv("AWS_SHARED_CREDENTIALS_FILE", str(tmp_path / "credentials"))
     for key, value in {
         "AWS_ACCESS_KEY_ID": "testing",
         "AWS_SECRET_ACCESS_KEY": "testing",

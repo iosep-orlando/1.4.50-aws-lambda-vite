@@ -15,9 +15,15 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-os.environ.setdefault("AWS_ACCESS_KEY_ID", "local")
-os.environ.setdefault("AWS_SECRET_ACCESS_KEY", "local")
-os.environ.setdefault("AWS_DEFAULT_REGION", "us-east-2")
+# Credenciales falsas SIEMPRE: aunque la terminal tenga una sesión real de AWS,
+# la API local no debe usarla (ni fallar si esa sesión está vencida).
+for _var in ("AWS_PROFILE", "AWS_REGION", "AWS_ACCOUNT_ID", "AWS_CREDENTIAL_EXPIRATION", "AWS_SESSION_TOKEN"):
+    os.environ.pop(_var, None)
+os.environ["AWS_ACCESS_KEY_ID"] = "local"
+os.environ["AWS_SECRET_ACCESS_KEY"] = "local"  # noqa: S105 - valor falso para moto
+os.environ["AWS_DEFAULT_REGION"] = "us-east-2"
+os.environ["AWS_CONFIG_FILE"] = os.devnull
+os.environ["AWS_SHARED_CREDENTIALS_FILE"] = os.devnull
 os.environ.setdefault("TABLE_NAME", "todo-tasks-local")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lambda"))
