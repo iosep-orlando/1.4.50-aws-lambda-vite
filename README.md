@@ -1,5 +1,7 @@
 # Tinta — Lista de tareas serverless (AWS Lambda + DynamoDB + Vite)
 
+[![CI](https://github.com/iosep-orlando/1.4.50-aws-lambda-vite/actions/workflows/ci.yml/badge.svg)](https://github.com/iosep-orlando/1.4.50-aws-lambda-vite/actions/workflows/ci.yml)
+
 Lista de tareas **100 % serverless**: no hay ningún servidor que mantener. El backend es una función **AWS Lambda** en Python que guarda las tareas en **DynamoDB** y se publica con **API Gateway v2**. Toda la infraestructura se define con **Terraform**. El frontend es **Vite + React + TypeScript**, desplegado en **Vercel**.
 
 | | URL |
@@ -135,7 +137,7 @@ npm run e2e        # levanta la API local y Vite, y recorre la app en Chromium
 
 Qué cubren los tests de la Lambda: el CRUD completo, el orden por fecha, la paginación del `Scan`, cada validación, cuerpos en base64, 404 para ids inexistentes o mal formados (y que un `PUT` a un id inexistente **no** crea la tarea), métodos no permitidos, cabeceras CORS, y que un error inesperado devuelva 500 sin filtrar detalles.
 
-El pipeline de GitLab (`.gitlab-ci.yml`) corre en cada push las tres partes: backend (ruff + pytest), frontend (oxlint, tipos, Vitest y build) y Terraform (`fmt -check` y `validate`).
+El CI corre en cada push las tres partes: backend (ruff + pytest con cobertura), frontend (oxlint, tipos, Vitest y build) y Terraform (`fmt -check` y `validate`). Está definido dos veces con los mismos pasos: `.gitlab-ci.yml` para GitLab y `.github/workflows/ci.yml` para GitHub Actions. El GitLab del curso no tiene *runners* disponibles (sus pipelines quedan en estado *stuck*), así que el resultado verificable es el de GitHub Actions, en el espejo del repositorio: [historial de ejecuciones](https://github.com/iosep-orlando/1.4.50-aws-lambda-vite/actions/workflows/ci.yml) y el badge al principio de este README.
 
 ## Despliegue
 
