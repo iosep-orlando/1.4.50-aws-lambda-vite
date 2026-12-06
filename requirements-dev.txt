@@ -1,0 +1,6 @@
+# Solo para desarrollo y tests: la Lambda usa boto3 que ya viene en el runtime de AWS.
+boto3>=1.35
+moto[dynamodb,server]>=5.0
+pytest>=8.0
+pytest-cov>=5.0
+ruff>=0.6

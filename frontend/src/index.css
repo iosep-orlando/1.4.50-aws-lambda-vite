@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+/* Paleta de cuaderno: papel neutro, tinta casi negra y azul de pluma como único acento. */
+@theme {
+  --color-papel: #f4f3ef;
+  --color-hoja: #fbfbf8;
+  --color-tinta: #1d1c1a;
+  --color-grafito: #66625a;
+  --color-renglon: #d8d4ca;
+  --color-pluma: #2c3c8f;
+  --color-correccion: #a3332b;
+
+  --font-titulo: 'Playfair Display', Georgia, serif;
+  --font-texto: 'Lora', Georgia, serif;
+}
+
+html {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pluma);
+  outline-offset: 3px;
+}
+
+/* El tachado a mano: una línea de tinta azul que cruza la tarea al marcarla. */
+.tachado {
+  position: relative;
+}
+.tachado::after {
+  content: '';
+  position: absolute;
+  left: -0.15em;
+  right: -0.15em;
+  top: 55%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-pluma);
+  transform: scaleX(0) rotate(-0.6deg);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tachado[data-hecha='true']::after {
+  transform: scaleX(1) rotate(-0.6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tachado::after {
+    transition: none;
+  }
+}
+
+/* Casilla redonda: al marcarla se rellena de azul con una tilde blanca. */
+.casilla:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 100%;
+  background-position: center;
+}

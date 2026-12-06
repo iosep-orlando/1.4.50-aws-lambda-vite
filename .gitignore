@@ -1,0 +1,31 @@
+# Terraform: estado (puede tener datos sensibles), plugins y el zip generado
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/build/
+terraform/terraform.tfvars
+crash.log
+
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.vercel/
+
+# Variables de entorno locales (la plantilla .env.example sí se versiona)
+.env
+.env.*
+!.env.example
+
+# Credenciales: nunca al repositorio
+*.pem
+.aws/

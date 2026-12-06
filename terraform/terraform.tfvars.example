@@ -1,0 +1,8 @@
+# Copiar a terraform.tfvars y ajustar. No contiene secretos.
+region = "us-east-2"
+
+# Después de desplegar el frontend en Vercel, agregar su dominio:
+allowed_origins = [
+  "http://localhost:5173",
+  # "https://tu-app.vercel.app",
+]
